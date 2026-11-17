@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { API_BASE_URL } from "../config";
 
 function Register() {
   const [form, setForm] = useState({
@@ -93,7 +94,7 @@ function Register() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/register", {
+      const res = await fetch(`${API_BASE_URL}/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 import {
   PieChart, Pie, Cell, Tooltip, Legend,
   AreaChart, Area, XAxis, YAxis, CartesianGrid,
@@ -21,7 +22,7 @@ function AdminDashboard() {
   useEffect(() => {
     if (!token || currentUser?.role !== "admin") return;
 
-    fetch(`http://localhost:5000/users?page=${page}&search=${search}`, {
+    fetch(`${API_BASE_URL}/users?page=${page}&search=${search}`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(res => res.json())
@@ -30,7 +31,7 @@ function AdminDashboard() {
         setTotalPages(data.pages || 1);
       });
 
-    fetch("http://localhost:5000/analytics", {
+    fetch(`${API_BASE_URL}/analytics`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(res => res.json())

@@ -1,6 +1,7 @@
 import { useParams, useNavigate, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { API_BASE_URL, getMedicineImageUrl } from "../config";
 
 function MedicineDetails() {
   const { id } = useParams();
@@ -18,7 +19,7 @@ function MedicineDetails() {
 
     const fetchMed = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/medicine/${id}`, {
+        const res = await fetch(`${API_BASE_URL}/medicine/${id}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -70,7 +71,7 @@ function MedicineDetails() {
   /* ---------------- ADD TO CART ---------------- */
   const addToCart = async () => {
     try {
-      const res = await fetch("http://localhost:5000/cart/add", {
+      const res = await fetch(`${API_BASE_URL}/cart/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -110,11 +111,11 @@ function MedicineDetails() {
       <div className="h-[400px] w-full flex items-center justify-center">
 
   <img
-    src={med?.image || "https://via.placeholder.com/400"}
+    src={getMedicineImageUrl(med?.image)}
     alt={med?.name}
     onError={(e) => {
       e.currentTarget.src =
-        "https://via.placeholder.com/400?text=No+Image";
+        `${API_BASE_URL}/images/default.jpg`;
     }}
     className="h-[320px] w-auto object-contain block mx-auto"
   />

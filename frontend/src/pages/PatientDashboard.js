@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { API_BASE_URL, getMedicineImageUrl } from "../config";
 
 function PatientDashboard() {
   const [query, setQuery] = useState("");
@@ -19,7 +20,7 @@ function PatientDashboard() {
 
   /* ---------------- FETCH ---------------- */
   useEffect(() => {
-    fetch("http://localhost:5000/medicines", {
+    fetch(`${API_BASE_URL}/medicines`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(async (res) => {
@@ -57,7 +58,7 @@ function PatientDashboard() {
       setLoadingUpload(true);
 
       const res = await fetch(
-        "http://localhost:5000/upload-prescription",
+        `${API_BASE_URL}/upload-prescription`,
         {
           method: "POST",
           headers: {
@@ -94,7 +95,7 @@ function PatientDashboard() {
     console.log("ADDING ITEM:", item);
 
     const res = await fetch(
-      "http://localhost:5000/cart/add",
+      `${API_BASE_URL}/cart/add`,
       {
         method: "POST",
 
@@ -176,14 +177,6 @@ const addPrescriptionToCart = async (med) => {
   const handleLogout = () => {
     localStorage.clear();
     window.location.href = "/";
-  };
-
-  const getImage = (img) => {
-    if (!img) return "http://localhost:5000/images/default.png";
-
-    if (img.startsWith("http")) return img;
-
-    return `http://localhost:5000${img}`;
   };
 
   const grouped = medicines.reduce((acc, med) => {
@@ -333,10 +326,10 @@ const addPrescriptionToCart = async (med) => {
                     {/* IMAGE */}
                     <div className="h-32 bg-gray-100 flex items-center justify-center mb-2">
                       <img
-                        src={getImage(m.image)}
+                        src={getMedicineImageUrl(m.image)}
                         onError={(e) =>
                           (e.currentTarget.src =
-                            "http://localhost:5000/images/default.png")
+                            `${API_BASE_URL}/images/default.jpg`)
                         }
                         className="h-20 object-contain"
                       />
@@ -404,10 +397,10 @@ const addPrescriptionToCart = async (med) => {
                 className="h-40 bg-gray-100 flex items-center justify-center"
               >
                 <img
-                  src={getImage(best.image)}
+                  src={getMedicineImageUrl(best.image)}
                   onError={(e) =>
                     (e.currentTarget.src =
-                      "http://localhost:5000/images/default.png")
+                      `${API_BASE_URL}/images/default.jpg`)
                   }
                   className="h-24 object-contain"
                 />

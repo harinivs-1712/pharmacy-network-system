@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { API_BASE_URL } from "../config";
 
 function PharmacyDashboard() {
   const [orders, setOrders] = useState([]);
@@ -26,7 +27,7 @@ function PharmacyDashboard() {
     try {
 
       const res = await fetch(
-        "http://localhost:5000/medicines",
+        `${API_BASE_URL}/medicines`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -61,7 +62,7 @@ function PharmacyDashboard() {
     try {
 
       const res = await fetch(
-        "http://localhost:5000/orders",
+        `${API_BASE_URL}/orders`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -95,7 +96,7 @@ function PharmacyDashboard() {
   const updateStatus = async (id, status) => {
     try {
       const res = await fetch(
-        `http://localhost:5000/update-order/${id}`,
+        `${API_BASE_URL}/update-order/${id}`,
         {
           method: "PUT",
           headers: {
@@ -133,7 +134,7 @@ function PharmacyDashboard() {
     }
 
     try {
-      const res = await fetch("http://localhost:5000/add-medicine", {
+      const res = await fetch(`${API_BASE_URL}/add-medicine`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
