@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { io } from "socket.io-client";
 import { Navigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { API_BASE_URL } from "../config";
 
 function Orders() {
   const [orders, setOrders] = useState([]);
@@ -10,7 +11,7 @@ function Orders() {
 
   /* ---------------- SOCKET ---------------- */
   useEffect(() => {
-    const socket = io("http://localhost:5000");
+    const socket = io(API_BASE_URL);
 
     socket.on("orderUpdated", (updatedOrder) => {
       setOrders((prev) =>
@@ -34,7 +35,7 @@ function Orders() {
     const fetchOrders = async () => {
       try {
         const res = await fetch(
-          "http://localhost:5000/orders",
+          `${API_BASE_URL}/orders`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -287,4 +288,3 @@ function Orders() {
 }
 
 export default Orders;
-

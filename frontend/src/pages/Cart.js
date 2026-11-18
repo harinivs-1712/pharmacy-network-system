@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { API_BASE_URL } from "../config";
 
 function Cart() {
   // ✅ initialize safely (no null crash)
@@ -15,7 +16,7 @@ function Cart() {
   /* ---------------- FETCH CART ---------------- */
   const fetchCart = async () => {
     try {
-      const res = await fetch("http://localhost:5000/cart", {
+      const res = await fetch(`${API_BASE_URL}/cart`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -38,7 +39,7 @@ function Cart() {
     if (qty < 1) return;
 
     try {
-      await fetch(`http://localhost:5000/cart/update/${id}`, {
+      await fetch(`${API_BASE_URL}/cart/update/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -56,7 +57,7 @@ function Cart() {
   /* ---------------- REMOVE ITEM ---------------- */
   const removeItem = async (id) => {
     try {
-      await fetch(`http://localhost:5000/cart/remove/${id}`, {
+      await fetch(`${API_BASE_URL}/cart/remove/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -77,7 +78,7 @@ function Cart() {
   /* ---------------- CHECKOUT ---------------- */
   const checkout = async () => {
     try {
-      const res = await fetch("http://localhost:5000/cart/checkout", {
+      const res = await fetch(`${API_BASE_URL}/cart/checkout`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       });
